@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cabo Tech | Soporte Informático</title>
+
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --text:#e5e7eb;
+      --brand:#22d3ee;
+      --brand-2:#6366f1;
+      --ok:#22c55e;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,.25), transparent 40%),
+        radial-gradient(800px 500px at 90% 10%, rgba(34,211,238,.25), transparent 40%),
+        var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit;text-decoration:none}
+
+    header{
+      padding:64px 20px 48px;
+      text-align:center;
+    }
+    .badge{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(34,211,238,.2), rgba(99,102,241,.2));
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--brand);
+      margin-bottom:12px;
+      font-weight:600;
+      font-size:14px;
+    }
+    h1{
+      font-size: clamp(28px, 5vw, 44px);
+      margin:10px 0 12px;
+    }
+    header p{
+      color:var(--muted);
+      max-width:760px;
+      margin:0 auto;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(8px);
+      background: rgba(15,23,42,.6);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      max-width:1100px;
+      margin:auto;
+      padding:10px 16px;
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .nav-inner a{
+      padding:8px 12px;
+      border-radius:10px;
+      color:var(--muted);
+    }
+    .nav-inner a:hover{
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+    }
+
+    main{
+      max-width:1100px;
+      margin:32px auto;
+      padding:0 16px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap:16px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:16px;
+      padding:20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .card h3{margin:0 0 8px}
+    .card p, .card li{color:var(--muted)}
+    .card ul{padding-left:18px}
+
+    footer{
+      text-align:center;
+      padding:24px;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    .view{display:none}
+    .view.active{display:block}
+    .clickable{cursor:pointer}
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="badge">Soporte confiable</span>
+  <h1>Samircito Tech</h1>
+  <p>Ayuda moderna y sencilla para resolver problemas comunes de computadoras.</p>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" onclick="showView('inicio')">Inicio</a>
+    <a href="#" onclick="showView('sobre')">Sobre mí</a>
+    <a href="#" onclick="showView('fotos')">Fotos</a>
+    <a href="#" onclick="showView('contacto')">Contacto</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- INICIO -->
+  <section id="view-inicio" class="view active">
+    <section class="grid">
+      <div class="card">
+        <h3>👋 Bienvenido</h3>
+        <p>Este sitio fue creado para ayudar a personas con problemas comunes en sus computadoras de manera clara y sencilla.</p>
+      </div>
+      <div class="card clickable" onclick="showView('pc-lenta')">
+        <h3>🐢 PC lenta</h3>
+        <p>Ver soluciones</p>
+      </div>
+      <div class="card clickable" onclick="showView('internet')">
+        <h3>🌐 Problemas de Internet</h3>
+        <p>Ver soluciones</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- SOBRE MI -->
+  <section id="view-sobre" class="view">
+    <section class="grid">
+      <div class="card">
+        <h3>👤 Sobre mí</h3>
+        <p>Mi nombre es <strong>Samir</strong> y este proyecto tiene como objetivo ayudar a entender mejor la tecnología.</p>
+        <ul>
+          <li>Soporte básico de PC</li>
+          <li>Ayuda para principiantes</li>
+          <li>Buenas prácticas</li>
+        </ul>
+      </div>
+    </section>
+  </section>
+
+  <!-- FOTOS -->
+  <section id="view-fotos" class="view">
+    <section class="grid">
+      <div class="card">
+        <h3>🖼️ Galería de problemas comunes</h3>
+        <p>Ejemplos visuales de algunos problemas frecuentes en computadoras.</p>
+      </div>
+      <div class="card">
+        <img src="img/pantallaazul.jpg" alt="Pantalla azul de error" style="width:100%; border-radius:12px">
+        <p>Pantalla azul</p>
+      </div>
+      <div class="card">
+        <img src="img/discoduro.jpg" alt="Disco duro dañado" style="width:100%; border-radius:12px">
+        <p>Problemas de disco duro</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="view-contacto" class="view">
+    <section class="grid">
+      <div class="card">
+        <h3>📬 Contacto</h3>
+        <p><strong>Email:</strong> samircitotech@gmail.com</p>
+        <p>Si tenés otros problemas no mencionados aquí, podés escribirme.</p>
+      </div>
+    </section>
+  </section>
+
+  <!-- APARTADOS INTERNOS -->
+  <section id="view-pc-lenta" class="view">
+    <div class="card">
+      <h3>🐢 PC lenta</h3>
+      <ul>
+        <li>Eliminar programas innecesarios</li>
+        <li>Revisar programas al inicio</li>
+        <li>Liberar espacio en disco</li>
+      </ul>
+      <a href="#" onclick="showView('inicio')">Volver al inicio</a>
+    </div>
+  </section>
+
+  <section id="view-internet" class="view">
+    <div class="card">
+      <h3>🌐 Internet</h3>
+      <ul>
+        <li>Reiniciar módem y router</li>
+        <li>Verificar Wi‑Fi</li>
+        <li>Actualizar drivers de red</li>
+      </ul>
+      <a href="#" onclick="showView('inicio')">Volver al inicio</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2025 · Cabo Tech · Proyecto educativo
+</footer>
+
+<script>
+  function hideAll(){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  }
+  function showView(name){
+    hideAll();
+    document.getElementById('view-'+name).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
